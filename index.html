@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Full Stack Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #121212;
+            --darker-bg: #0a0a0a;
+            --card-bg: #1e1e1e;
+            --accent: #8b5cf6;
+            --accent-light: #a78bfa;
+            --primary: #3b82f6;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        .mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1rem 2rem;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--accent-light);
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin: 0 0.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--text);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(18, 18, 18, 0.9), rgba(10, 10, 10, 0.95)), 
+                        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 6rem 0;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--accent-light), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+        
+        .hero-btns .btn {
+            margin-right: 1rem;
+            margin-bottom: 1rem;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .hero-btns .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border: none;
+        }
+        
+        .hero-btns .btn-outline-light {
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: var(--text);
+        }
+        
+        .hero-btns .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Section Styling */
+        .section {
+            padding: 6rem 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        /* Card Styling */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+        
+        .card-header {
+            background: rgba(139, 92, 246, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+        }
+        .m-0{
+            color: #fff;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        .mb-2{
+            color: #fff;
+        }
+        .lead{
+            color: #fff;
+        }
+        .mt-4{
+            color: #fff;
+        }
+        .mt-5 h4{
+            color: #fff;
+        }
+        li{
+            color: #fff;
+        }
+        .card-body h3{
+            color: #fff;
+        }
+        h5{
+            color: #fff;
+        }
+       .small{
+        color: #fff;
+       }
+      h4{
+        color: #fff;
+      }
+      i{
+        color: #fff;
+      }
+      p{
+        color: #fff;
+      }
+      label{
+        color: #fff;
+      }
+      
+    
+        /* Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 1rem;
+            height: 200px;
+            margin: 2rem 0;
+        }
+        
+        .grid-item {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        
+        .grid-item:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Animation */
+        @keyframes slideAndRotate {
+            0% { transform: translateX(0) rotate(0deg) scale(1); }
+            100% { transform: translateX(calc(100vw - 4rem)) rotate(360deg) scale(1.5); }
+        }
+        
+        .animate-ball {
+            width: 2rem;
+            height: 2rem;
+            background: linear-gradient(135deg, #fb923c, #ef4444);
+            border-radius: 50%;
+            animation: slideAndRotate 2s ease-in-out infinite alternate;
+            margin: 2rem 0;
+        }
+        
+        /* Form Styling */
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            padding: 0.8rem 1.2rem;
+        }
+        
+        .form-control:focus {
+            background-color: rgba(233, 219, 219, 0.08);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 0.25rem rgba(139, 92, 246, 0.25);
+            color: var(--text);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--darker-bg);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: var(--text);
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Scroll animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Section anchors */
+        section {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">DevPortfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#html5">HTML5</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#css3">CSS3</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bootstrap">Bootstrap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#javascript">JavaScript</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title">Modern Full Stack Development</h1>
+                    <h2 class="hero-subtitle">Interactive ePortfolio</h2>
+                    <p class="lead mb-4">Explore cutting-edge web development technologies through hands-on demos, comprehensive explanations, and real-world examples showcasing modern development practices.</p>
+                    
+                    <div class="hero-btns">
+                        <a href="#skills" class="btn btn-primary">Explore Portfolio</a>
+                        <a href="#demos" class="btn btn-outline-light">View Live Demos →</a>
+                    </div>
+                    
+                    <div class="d-flex flex-wrap gap-3 mt-5">
+                        <span class="badge bg-dark text-white p-2 px-3">Full Stack</span>
+                        <span class="badge bg-dark text-white p-2 px-3">Performance</span>
+                        <span class="badge bg-dark text-white p-2 px-3">Responsive</span>
+                        <span class="badge bg-dark text-white p-2 px-3">Modern UI</span>
+                    </div>
+                    
+                    <p class="mt-4 text-secondary">Discover the journey below</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Stack Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">What is Full Stack Development?</h2>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <p class="lead">Full Stack Development encompasses both frontend and backend technologies, enabling developers to build complete web applications from start to finish.</p>
+                    
+                    <div class="mt-5">
+                        <h3 class="mb-4">Full Stack Architecture Overview</h3>
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="m-0">Development Overview</h4>
+                            </div>
+                            <div class="card-body">
+                                <pre class="text-primary mono">// Frontend (Client-Side)
+const frontend = {
+  technologies: ['HTML', 'CSS', 'JavaScript', 'React'],
+  responsibilities: [
+    'User Interface',
+    'User Experience', 
+    'Client-side Logic',
+    'Data Presentation'
+  ]
+};
+
+// Backend (Server-Side)
+const backend = {
+  technologies: ['Node.js', 'Express', 'Python', 'PHP'],
+  responsibilities: [
+    'Server Logic',
+    'Database Management',
+    'API Development',
+    'Authentication'
+  ]
+};</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h4 class="m-0">Frontend Skills</h4>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> HTML5 semantic markup</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> CSS3 and responsive design</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> JavaScript ES6+ features</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> React framework proficiency</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> UI/UX design principles</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h4 class="m-0">Backend Skills</h4>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Server-side programming</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> RESTful API development</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Database design & queries</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Authentication systems</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Cloud deployment strategies</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="m-0">Database & DevOps</h4>
+                        </div>
+                        <div class="card-body">
+                            <pre class="text-primary mono">// Database Management
+const database = {
+  technologies: ['MySQL', 'MongoDB', 'PostgreSQL'],
+  responsibilities: [
+    'Data Modeling',
+    'Query Optimization',
+    'Data Relationships',
+    'Performance Optimization'
+  ]
+};
+
+// DevOps & Deployment
+const deployment = {
+  tools: ['Git', 'Docker', 'AWS', 'Netlify'],
+  processes: [
+    'Version Control',
+    'Continuous Integration',
+    'Cloud Hosting',
+    'Performance Monitoring'
+  ]
+};</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HTML5 Section -->
+    <section id="html5" class="section bg-darker">
+        <div class="container">
+            <h2 class="section-title">Semantic HTML5 Structure & Accessibility</h2>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="card">
+                        <div class="card-body">
+                            <p class="lead">Master modern HTML5 markup with semantic elements, accessibility features, and SEO optimization. Build
+                                 inclusive web experiences that work for everyone.</p>
+                            
+                            <div class="d-flex gap-3 my-4">
+                                <button class="btn btn-outline-primary">Code</button>
+                                <button class="btn btn-outline-primary">Demo</button>
+                                <button class="btn btn-outline-primary">Explanation</button>
+                            </div>
+                            
+                            <h4 class="mt-4">Accessible HTML Structure</h4>
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                <button class="btn btn-sm btn-outline-secondary">Home</button>
+                                <button class="btn btn-sm btn-outline-secondary">About</button>
+                                <button class="btn btn-sm btn-outline-secondary">Services</button>
+                                <button class="btn btn-sm btn-outline-secondary">Contact</button>
+                            </div>
+                            
+                            <div class="mt-5">
+                                <h4>Quick Facts</h4>
+                                <ul>
+                                    <li>HTML5 introduced 28 new semantic elements</li>
+                                    <li>Proper structure improves SEO ranking</li>
+                                    <li>Screen readers depend on semantic markup</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>Modern HTML5 Semantic Architecture</h3>
+                            
+                            <article class="mt-4">
+                                <header>
+                                    <h4>Understanding HTML5 Elements</h4>
+                                    <time datetime="2024-01-15" class="text-secondary">January 15, 2024</time>
+                                </header>
+                                <p class="mt-3">HTML5 semantic elements provide meaning to web content, making it accessible to all users and search engines. This demo showcases proper semantic HTML structure with ARIA labels, semantic elements, and accessibility best practices for screen readers and SEO.</p>
+                                <figure class="mt-3">
+                                    <div class="bg-dark p-4 rounded text-center">
+                                        <i class="fas fa-code-branch fa-3x text-primary"></i>
+                                    </div>
+                                    <figcaption class="mt-2 text-center text-secondary" >HTML5 semantic structure diagrams</figcaption>
+                                </figure>
+                            </article>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-4 mb-3">
+                                    <div class="card h-100">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-universal-access fa-2x text-info mb-3"></i>
+                                            <h5>Accessibility First</h5>
+                                            <p class="small">Built with ARIA attributes and screen reader optimization</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="card h-100">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-search fa-2x text-success mb-3"></i>
+                                            <h5>SEO Optimized</h5>
+                                            <p class="small">Semantic structure improves search rankings</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="card h-100">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-rocket fa-2x text-warning mb-3"></i>
+                                            <h5>Future Ready</h5>
+                                            <p class="small">Responsive images and form validation</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CSS3 Section -->
+    <section id="css3" class="section">
+        <div class="container">
+            <h2 class="section-title">Modern CSS3 Techniques</h2>
+            
+            <div class="text-center mb-5">
+                <p class="lead">CSS3 provides powerful layout systems, animations, and responsive design capabilities for creating engaging, modern web interfaces.</p>
+            </div>
+            
+            <div class="card mb-5">
+                <div class="card-header">
+                    <h3 class="m-0">CSS Grid, Flexbox, Animations & Responsive Design</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <h4>CSS Grid Layout</h4>
+                            <div class="grid-container">
+                                <div class="grid-item">1</div>
+                                <div class="grid-item">2</div>
+                                <div class="grid-item">3</div>
+                                <div class="grid-item">4</div>
+                                <div class="grid-item">5</div>
+                                <div class="grid-item">6</div>
+                            </div>
+                            
+                            <h4 class="mt-5">Flexbox Layout</h4>
+                            <div class="d-flex flex-wrap gap-3 mt-3">
+                                <div class="p-4 bg-primary rounded text-center">Flex Item</div>
+                                <div class="p-4 bg-primary rounded text-center">Flex Item</div>
+                                <div class="p-4 bg-primary rounded text-center">Flex Item</div>
+                                <div class="p-4 bg-primary rounded text-center">Flex Item</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <h4>CSS Animation Demo</h4>
+                            <div class="animate-ball"></div>
+                            
+                            <h4 class="mt-5">Responsive Design</h4>
+                            <div class="d-flex flex-column gap-3 mt-3">
+                                <div class="p-3 bg-dark rounded text-center">
+                                    <i class="fas fa-mobile-alt me-2"></i><p>Mobile First - 1 Column</p>
+                                </div>
+                                <div class="p-3 bg-dark rounded text-center">
+                                    <i class="fas fa-tablet-alt me-2"></i> <p>Tablet - 2 Columns</p>
+                                </div>
+                                <div class="p-3 bg-dark rounded text-center">
+                                    <i class="fas fa-laptop me-2"></i><p> Desktop - 3 Columns</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fas fa-th-large fa-2x text-info mb-3"></i>
+                            <h5>Grid Layout</h5>
+                            <p>Two-dimensional layout system for complex designs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fas fa-boxes fa-2x text-success mb-3"></i>
+                            <h5>Flexbox</h5>
+                            <p>One-dimensional layout for alignment</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fas fa-film fa-2x text-warning mb-3"></i>
+                            <h5>Animations</h5>
+                            <p>Smooth transitions and keyframe animations</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fas fa-mobile fa-2x text-primary mb-3"></i>
+                            <h5>Responsive</h5>
+                            <p>Adapts seamlessly across all devices</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Section -->
+    <section id="bootstrap" class="section bg-darker">
+        <div class="container">
+            <h2 class="section-title">Bootstrap Framework</h2>
+            
+            <div class="text-center mb-5">
+                <p class="lead">Bootstrap provides a comprehensive framework with responsive grid systems, pre-built components, and utility classes for rapid web development.</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8 mb-4 mb-lg-0">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="m-0">Bootstrap Grid System & Components</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <div class="p-3 bg-primary rounded text-center">
+                                        Container
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="p-4 bg-dark rounded">
+                                        <h5>Main Content (col-md-8)</h5>
+                                        <p>Bootstrap's grid system uses containers, rows, and columns to layout content.</p>
+                                        
+                                        <div class="row mt-3 g-3">
+                                            <div class="col-6 col-lg-3">
+                                                <div class="p-3 bg-secondary rounded text-center">col-6 col-lg-3</div>
+                                            </div>
+                                            <div class="col-6 col-lg-3">
+                                                <div class="p-3 bg-secondary rounded text-center">col-6 col-lg-3</div>
+                                            </div>
+                                            <div class="col-6 col-lg-3">
+                                                <div class="p-3 bg-secondary rounded text-center">col-6 col-lg-3</div>
+                                            </div>
+                                            <div class="col-6 col-lg-3">
+                                                <div class="p-3 bg-secondary rounded text-center">col-6 col-lg-3</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-4 bg-dark rounded h-100">
+                                        <h5>Sidebar (col-md-4)</h5>
+                                        <p>Side content area that collapses on mobile devices.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <h4>Bootstrap Components</h4>
+                                
+                                <div class="alert alert-info alert-dismissible fade show mt-3" role="alert">
+                                    <strong>Bootstrap Alert!</strong> This is a dismissible info alert.
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                                
+                                <div class="card mt-3">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Card Title</h5>
+                                        <p class="card-text">This is a Bootstrap card component demonstrating the framework's pre-built styling.</p>
+                                        <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                            Open Modal
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h3 class="m-0">Key Features</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-4">
+                                <h5>Grid System</h5>
+                                <p>Responsive 12-column layout system with flexible breakpoints.</p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5>Components</h5>
+                                <p>Pre-built UI components like cards, modals, and navigation.</p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5>Utilities</h5>
+                                <p>Utility classes for spacing, colors, and responsive design.</p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5>JavaScript</h5>
+                                <p>Interactive components with built-in accessibility features.</p>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <h5>Benefits of Bootstrap</h5>
+                                <ul>
+                                    <li>Rapid prototyping and development</li>
+                                    <li>Consistent design system</li>
+                                    <li>Cross-browser compatibility</li>
+                                    <li>Extensive documentation</li>
+                                    <li>Customizable through SCSS</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Section -->
+    <section id="javascript" class="section">
+        <div class="container">
+            <h2 class="section-title">Interactive JavaScript</h2>
+            
+            <div class="text-center mb-5">
+                <p class="lead">Master modern JavaScript ES6+ with advanced form validation, interactive components, and real-time user interfaces.</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="m-0">Advanced Form Validation</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="validationForm">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="name" placeholder="Enter your full name">
+                                    <div class="invalid-feedback">Please enter your name</div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" placeholder="your.email@example.com">
+                                    <div class="invalid-feedback">Please enter a valid email</div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="phone" placeholder="+1 (555) 123-4567">
+                                    <div class="invalid-feedback">Please enter a valid phone number</div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="category" class="form-label">Category</label>
+                                    <select class="form-select" id="category">
+                                        <option selected disabled value="">Choose...</option>
+                                        <option value="frontend">Frontend Development</option>
+                                        <option value="backend">Backend Development</option>
+                                        <option value="fullstack">Full Stack Development</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Password *</label>
+                                    <input type="password" class="form-control" id="password" placeholder="Min 8 characters">
+                                    <div class="invalid-feedback">Password must be at least 8 characters</div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="newsletter">
+                                        <label class="form-check-label" for="newsletter">Subscribe to newsletter</label>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary w-100">Submit</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h3 class="m-0">JavaScript Features</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-4">
+                                <h5>Real-time Validation</h5>
+                                <p>Advanced form validation with regex patterns, instant feedback, and accessibility features for better user experience.</p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5>State Management</h5>
+                                <p>Modern state management with React hooks, controlled components, and persistent data storage with localStorage.</p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h5>ES6+ Features</h5>
+                                <p>Arrow functions, destructuring, template literals, and modern JavaScript patterns for clean, maintainable code.</p>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <h5>Full Stack Development</h5>
+                                <p>This portfolio demonstrates comprehensive understanding of modern web development technologies through interactive examples and detailed explanations.</p>
+                                
+                                <div class="d-flex flex-wrap gap-2 mt-3">
+                                    <span class="badge bg-primary">Frontend & Backend</span>
+                                    <span class="badge bg-success">HTML5 Semantic</span>
+                                    <span class="badge bg-info">CSS3 Layouts</span>
+                                    <span class="badge bg-warning">Bootstrap</span>
+                                    <span class="badge bg-danger">JavaScript</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-darker">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="card">
+                        <div class="card-body">
+                            <form>
+                                <div class="mb-3">
+                                    <label for="contactName" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="contactName">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="contactEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="contactEmail">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="contactMessage" class="form-label">Message</label>
+                                    <textarea class="form-control" id="contactMessage" rows="4"></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="mb-4">Get In Touch</h4>
+                            
+                            <div class="d-flex mb-4">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-envelope fa-2x text-primary"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Email</h5>
+                                    <p class="mb-0">contact@example.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex mb-4">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt fa-2x text-success"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Location</h5>
+                                    <p class="mb-0">San Francisco, CA</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-phone fa-2x text-info"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Phone</h5>
+                                    <p class="mb-0">+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-5">
+                                <h5 class="mb-3">Follow Me</h5>
+                                <div class="social-links">
+                                    <a href="#"><i class="fab fa-github"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                    <a href="#"><i class="fab fa-twitter"></i></a>
+                                    <a href="#"><i class="fab fa-dribbble"></i></a>
+                                    <a href="#"><i class="fab fa-codepen"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h4 class="mb-3">Full Stack Portfolio</h4>
+                    <p>This portfolio demonstrates comprehensive understanding of modern web development technologies through interactive examples and detailed explanations.</p>
+                </div>
+                
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home" class="text-secondary">Home</a></li>
+                        <li class="mb-2"><a href="#about" class="text-secondary">About</a></li>
+                        <li class="mb-2"><a href="#skills" class="text-secondary">Skills</a></li>
+                        <li class="mb-2"><a href="#contact" class="text-secondary">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-3">
+                    <h5 class="mb-3">Technologies</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#html5" class="text-secondary">HTML5</a></li>
+                        <li class="mb-2"><a href="#css3" class="text-secondary">CSS3</a></li>
+                        <li class="mb-2"><a href="#bootstrap" class="text-secondary">Bootstrap</a></li>
+                        <li class="mb-2"><a href="#javascript" class="text-secondary">JavaScript</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 Full Stack Development ePortfolio. Built with React, TypeScript, and Tailwind CSS.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Demonstrating modern web development best practices and interactive learning.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark">
+                <div class="modal-header">
+                    <h5 class="modal-title">Bootstrap Modal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>This is a Bootstrap modal component demonstrating the framework's pre-built styling.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Scroll to target
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Form validation
+        document.getElementById('validationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Form submitted successfully!');
+            this.reset();
+        });
+        
+        // Scroll animation
+        function revealOnScroll() {
+            const elements = document.querySelectorAll('.reveal');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if(elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+        
+        // Set active nav link based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if(pageYOffset >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
